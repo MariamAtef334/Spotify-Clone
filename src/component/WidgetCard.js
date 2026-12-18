@@ -13,8 +13,8 @@ const WidgetCard = ({ title, similar, featured, newRelease,id }) => {
       <div className="widgetcard-body">
       <p className="widget-title">{title}</p>
       {similar
-        ? similar.map((artist) => {
-            <div onClick={()=>playPlaylist(id)}>
+        ? similar.map((artist, index) => {
+            return <div key={index} onClick={()=>playPlaylist(id)}>
             <WidgetEntry
               title={artist?.name}
               subtitle={artist?.followers?.total + " Followers"}
@@ -22,8 +22,8 @@ const WidgetCard = ({ title, similar, featured, newRelease,id }) => {
             />
          </div>})
         : featured
-        ? featured.map((playlist) => {
-           <div onClick={()=>playPlaylist(id)}>
+        ? featured.map((playlist, index) => {
+           return <div key={index} onClick={()=>playPlaylist(id)}>
             <WidgetEntry
               title={playlist?.name}
               subtitle={playlist?.tracks?.total + " Songs"}

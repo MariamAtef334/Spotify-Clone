@@ -24,7 +24,7 @@ setImage(response.data.images[0].url)
 
   const logout=()=>{
     localStorage.removeItem("token");
-    window.location.href = '/login';
+    window.location.href = '/';
   }
   return token?( 
     <div className='sidebar-container'>

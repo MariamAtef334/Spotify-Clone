@@ -1,7 +1,7 @@
 import React, { useEffect,useState } from 'react';
 import '../styles/player.css' ;
 import {useLocation} from 'react-router-dom';
-import apiClient from './Spotify';
+import apiClient, { isDemoMode } from './Spotify';
 import SongCard from './SongCard';
 import Queue from './Queue';
 import AudioPlayer from './AudioPlayer';
@@ -15,12 +15,14 @@ const [loading,setLoading]=useState(true);
 const [error, setError] = useState(false); 
 console.log(location.state?.id)
 async function getItems(){
-  if (!location.state?.id) {
+  // In sample-data mode a direct visit to /player opens the first playlist.
+  const playlistId = location.state?.id || (isDemoMode() ? "demo-midnight" : null);
+  if (!playlistId) {
     setLoading(false);
     setError(true);
     return;
   }
-  const {data}=await apiClient.get("playlists/"+location.state?.id+"/tracks");
+  const {data}=await apiClient.get("playlists/"+playlistId+"/tracks");
 
   if(data){
     setLoading(false);

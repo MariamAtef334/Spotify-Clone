@@ -6,23 +6,28 @@ import Favorites from './Favorites';
 import '../styles/home.css';
 import Sidebar from './Sidebar';
 import Login from './Login';
-import { setClientToken } from './Spotify';
+import { setClientToken, setDemoMode } from './Spotify';
 const Home = () => {
   const [token,setToken]=useState();
   
   useEffect(()=>{
     const token=localStorage.getItem("token");
     const hash=window.location.hash;
-    window.location.hash="";
     if(!token && hash){
+      window.location.hash="";
       const _token =hash.split("&")[0].split('=')[1];
       localStorage.setItem('token',_token)
       setToken(_token);
       setClientToken(_token)
     }
-   else{
+   else if(token){
     setToken(token);
     setClientToken(token);
+   }
+   else{
+    // No account connected: show the interface with local sample data.
+    setDemoMode(true);
+    setToken("demo");
    }
   },[])
 
